@@ -1,3 +1,9 @@
+## [3.5.3](https://github.com/maevsi/postgraphile/compare/3.5.2...3.5.3) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([b25cc58](https://github.com/maevsi/postgraphile/commit/b25cc58946aa43a69269ae02fe88168ffca24818))
+
 ## [3.5.2](https://github.com/maevsi/postgraphile/compare/3.5.1...3.5.2) (2026-11-25)
 
 ### Bug Fixes
