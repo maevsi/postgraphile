@@ -27,7 +27,7 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 - `src/presets/moderation.ts` contains the text moderation preset.
 - `src/presets/passwordStrength.ts` contains the zxcvbn password strength preset.
 - `src/presets/graphqlOperation.ts` resolves the operation a request will actually execute, shared by the presets above.
-- `src/presets/eventCondition.ts` contains the preset adding the `hasEnded`, `isAttending`, `isInvited`, `search` and time range conditions to events.
+- `src/presets/eventCondition.ts` contains the preset adding the `hasEnded`, `isAttending`, `isDraft`, `isInvited`, `search` and time range conditions to events.
 
 ## JWT
 
@@ -48,6 +48,8 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 - `EventCondition.isAttending` selects events for which one of the invoker's contacts has a guest row with feedback `accepted` (`true`), or none (`false`)
   - It is a correlated `exists` over `guest` and `contact` on `contact.account_id = invoker_account_id()`, run under row level security, so anonymous requests match no event for `true`
   - Combined with `hasEnded` and `orderBy` it serves a "my events" page, upcoming (`hasEnded: false`, `START_ASC`) and past (`hasEnded: true`, `START_DESC`), paged through the connection arguments
+- `EventCondition.isDraft` selects events without `published_at` (`true`), or with one (`false`), so a scheduled event is no draft
+  - Event row level security shows drafts only to their organizer, so `true` lists the invoker's own drafts
 - `EventCondition.isInvited` selects events for which the invoker claimed a guest row, or one of their contacts has a guest row with any feedback (`true`), or neither (`false`)
   - It mirrors `vibetype_private.events_invited()` from `maevsi/sqitch`, which the event row level security uses but GraphQL cannot reach, so a change to who counts as invited belongs in both
   - Combined with `hasEnded` and `orderBy` it serves an invitations page the same way `isAttending` serves "my events"

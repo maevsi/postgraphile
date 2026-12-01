@@ -32,6 +32,26 @@ const EventHasEndedPlugin = addPgTableCondition(
   }),
 )
 
+// Row level security shows drafts only to their organizer, so `true` lists the invoker's own drafts.
+const EventIsDraftPlugin = addPgTableCondition(
+  EVENT,
+  'isDraft',
+  ({ graphql: { GraphQLBoolean } }) => ({
+    apply(condition: PgCondition, value: boolean | null) {
+      if (value === null) return
+
+      const publishedAt = sql`${condition.alias}.${sql.identifier('published_at')}`
+
+      condition.where(
+        value ? sql`${publishedAt} is null` : sql`${publishedAt} is not null`,
+      )
+    },
+    description:
+      'Whether the event is a draft, that is whether it has no publication time. A scheduled event has one and is no draft.',
+    type: GraphQLBoolean,
+  }),
+)
+
 // The invoker attends an event when one of their contacts has an accepted guest row for it.
 // Guest and contact row level security apply, so the subquery sees only what the invoker may see, and the planner turns it into a semi join that starts at `contact(account_id)` and reaches `guest(contact_id)`, so the cost follows the invoker's own guests, not the event count.
 const EventIsAttendingPlugin = addPgTableCondition(
@@ -170,6 +190,7 @@ export const EventConditionPreset: GraphileConfig.Preset = {
   plugins: [
     EventHasEndedPlugin,
     EventIsAttendingPlugin,
+    EventIsDraftPlugin,
     EventIsInvitedPlugin,
     EventSearchPlugin,
     ...EventRangePlugins,
