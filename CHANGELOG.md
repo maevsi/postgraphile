@@ -1,3 +1,9 @@
+## [3.7.0](https://github.com/maevsi/postgraphile/compare/3.6.0...3.7.0) (2026-12-01)
+
+### Features
+
+* **event:** add category condition ([#78](https://github.com/maevsi/postgraphile/issues/78)) ([31a7d89](https://github.com/maevsi/postgraphile/commit/31a7d89d94debf865ec4bb3f043dc7920f30bf56))
+
 ## [3.6.0](https://github.com/maevsi/postgraphile/compare/3.5.3...3.6.0) (2026-12-01)
 
 ### Features
