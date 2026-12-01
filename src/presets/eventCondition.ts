@@ -1,4 +1,4 @@
-import type { PgCondition } from 'postgraphile/@dataplan/pg'
+import type { PgCondition, PgResource } from 'postgraphile/@dataplan/pg'
 import { sql } from 'postgraphile/pg-sql2'
 import { addPgTableCondition } from 'postgraphile/utils'
 
@@ -133,6 +133,63 @@ const EventSearchPlugin = addPgTableCondition(
   }),
 )
 
+// The ids are typed by the mapping's `category_id` column, so the argument matches whatever id type the schema uses.
+// The mapping's row level security repeats the event's, and `idx_event_category_mapping_category_id` lets the planner start at the selected categories.
+// A null or empty list adds nothing, as no selected category applies no filter.
+const EventCategoryIdsPlugin = addPgTableCondition(
+  EVENT,
+  'categoryIds',
+  (build) => {
+    const {
+      dataplanPg: { sqlValueWithCodec },
+      graphql: { GraphQLList, GraphQLNonNull, isInputType },
+    } = build
+    const resources: PgResource[] = Object.values(
+      build.input.pgRegistry.pgResources,
+    )
+    const mapping = resources.find(
+      (resource) =>
+        resource.codec.extensions?.pg?.schemaName === POSTGRAPHILE_SCHEMA &&
+        resource.codec.extensions.pg.name === 'event_category_mapping',
+    )
+    const categoryIdCodec = mapping?.codec.attributes?.['category_id']?.codec
+
+    if (!categoryIdCodec) {
+      throw new Error('Expected the table `event_category_mapping`')
+    }
+
+    const categoryIdType = build.getGraphQLTypeByPgCodec(
+      categoryIdCodec,
+      'input',
+    )
+
+    if (!isInputType(categoryIdType)) {
+      throw new Error(`Expected ${categoryIdType} to be an input type`)
+    }
+
+    return {
+      apply(condition: PgCondition, value: readonly string[] | null) {
+        if (!value?.length) return
+
+        condition.where(
+          sql`exists (
+            select 1
+            from ${sql.identifier(POSTGRAPHILE_SCHEMA, 'event_category_mapping')} m
+            where m.event_id = ${condition.alias}.id
+              and m.category_id in (${sql.join(
+                value.map((id) => sqlValueWithCodec(id, categoryIdCodec)),
+                ', ',
+              )})
+          )`,
+        )
+      },
+      description:
+        'Events in at least one of these categories. An empty list matches every event.',
+      type: new GraphQLList(new GraphQLNonNull(categoryIdType)),
+    }
+  },
+)
+
 const EventRangePlugins = (
   [
     [
@@ -188,6 +245,7 @@ const EventRangePlugins = (
 
 export const EventConditionPreset: GraphileConfig.Preset = {
   plugins: [
+    EventCategoryIdsPlugin,
     EventHasEndedPlugin,
     EventIsAttendingPlugin,
     EventIsDraftPlugin,

@@ -165,6 +165,7 @@ echo "::group::Set up database schema"
 # The past rows have fixed timestamps, so the range bounds can hit them exactly.
 # Events carry a `name` and an indexed `created_by` account, which PostGraphile needs to offer `createdBy` as a condition, and `event_search_match` is a stand-in for the sqitch matcher that returns the events whose name contains the query, for the search condition assertions.
 # `contact` and `guest` let account 1, the stubbed invoker, accept events 1 and 4 and cancel event 2, while account 2 accepts event 3, for the attendance and invitation assertions; `guest_claim_array` holds no claims.
+# `event_category_mapping` puts event 1 in category 1, event 2 in category 2 and event 4 in both, while event 3 has none, for the category assertions.
 docker exec "$CONTAINER_DB" psql -U postgres -d postgraphile -c '
   CREATE SCHEMA smoke_test;
   CREATE TABLE smoke_test.account (id serial PRIMARY KEY);
@@ -187,6 +188,8 @@ docker exec "$CONTAINER_DB" psql -U postgres -d postgraphile -c '
     (2, 1, 2, $$canceled$$),
     (3, 1, 4, $$accepted$$),
     (4, 2, 3, $$accepted$$);
+  CREATE TABLE smoke_test.event_category_mapping (event_id integer NOT NULL, category_id integer NOT NULL, PRIMARY KEY (event_id, category_id));
+  INSERT INTO smoke_test.event_category_mapping (event_id, category_id) VALUES (1, 1), (2, 2), (4, 1), (4, 2);
   CREATE FUNCTION smoke_test.invoker_account_id() RETURNS integer LANGUAGE sql STABLE AS $$SELECT 1$$;
   COMMENT ON FUNCTION smoke_test.invoker_account_id() IS $$@behavior -*$$;
   CREATE FUNCTION smoke_test.guest_claim_array() RETURNS integer[] LANGUAGE sql STABLE AS $$SELECT ARRAY[]::integer[]$$;
@@ -293,6 +296,11 @@ assert_events 'isAttending: true, hasEnded: false' '[4]'
 assert_events 'isDraft: true' '[3]'
 assert_events 'isDraft: false' '[1, 2, 4]'
 assert_events 'createdBy: 1, isDraft: false' '[1]'
+# Event 4 is in both categories, so either one selects it, and an empty list applies no filter.
+assert_events 'categoryIds: [1]' '[1, 4]'
+assert_events 'categoryIds: [1, 2]' '[1, 2, 4]'
+assert_events 'categoryIds: []' '[1, 2, 3, 4]'
+assert_events 'categoryIds: [1], hasEnded: false' '[4]'
 # Invited counts event 2 despite its cancellation, while event 3 stays out because only another account was invited to it.
 assert_events 'isInvited: true' '[1, 2, 4]'
 assert_events 'isInvited: false' '[3]'
@@ -305,7 +313,7 @@ assert_events 'createdBy: 1, search: \"  \"' '[1, 3]'
 RESPONSE="$(graphql_query "$HOST_PORT_JWT" '{"query":"{ __type(name: \"EventCondition\") { inputFields { name type { name } } } }"}')"
 echo "EventCondition fields: $RESPONSE"
 echo "$RESPONSE" | jq -e 'any(.data.__type.inputFields[]; .name == "hasEnded" and .type.name == "Boolean")' || fail "$CONTAINER_JWT"
-echo "$RESPONSE" | jq -e '[.data.__type.inputFields[] | [.name, .type.name]] | sort == [["createdBy", "Int"], ["endsBefore", "Datetime"], ["endsFrom", "Datetime"], ["hasEnded", "Boolean"], ["isAttending", "Boolean"], ["isDraft", "Boolean"], ["isInvited", "Boolean"], ["rowId", "Int"], ["search", "String"], ["startsBefore", "Datetime"], ["startsFrom", "Datetime"]]' || fail "$CONTAINER_JWT"
+echo "$RESPONSE" | jq -e '[.data.__type.inputFields[] | [.name, .type.name]] | sort == [["categoryIds", null], ["createdBy", "Int"], ["endsBefore", "Datetime"], ["endsFrom", "Datetime"], ["hasEnded", "Boolean"], ["isAttending", "Boolean"], ["isDraft", "Boolean"], ["isInvited", "Boolean"], ["rowId", "Int"], ["search", "String"], ["startsBefore", "Datetime"], ["startsFrom", "Datetime"]]' || fail "$CONTAINER_JWT"
 
 # `effective_end` is tagged `@behavior -*`, so it must stay out of the schema.
 RESPONSE="$(graphql_query "$HOST_PORT_JWT" '{"query":"{ __type(name: \"Event\") { fields { name } } }"}')"
