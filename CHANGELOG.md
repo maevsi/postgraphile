@@ -1,3 +1,9 @@
+## [3.6.0](https://github.com/maevsi/postgraphile/compare/3.5.3...3.6.0) (2026-12-01)
+
+### Features
+
+* **event:** add draft condition ([#77](https://github.com/maevsi/postgraphile/issues/77)) ([20d1b67](https://github.com/maevsi/postgraphile/commit/20d1b67cbe6544c054d622edaf3b90f02554d640))
+
 ## [3.5.3](https://github.com/maevsi/postgraphile/compare/3.5.2...3.5.3) (2026-11-30)
 
 ### Bug Fixes
