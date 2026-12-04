@@ -1,3 +1,9 @@
+## [3.9.1](https://github.com/maevsi/postgraphile/compare/3.9.0...3.9.1) (2026-12-04)
+
+### Bug Fixes
+
+* **moderation:** decide by category scores instead of the flagged verdict ([#83](https://github.com/maevsi/postgraphile/issues/83)) ([a4c3a43](https://github.com/maevsi/postgraphile/commit/a4c3a434375853e8331bbf2583cbc9962c818516))
+
 ## [3.9.0](https://github.com/maevsi/postgraphile/compare/3.8.0...3.9.0) (2026-12-04)
 
 ### Features
