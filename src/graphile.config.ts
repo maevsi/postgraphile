@@ -18,6 +18,7 @@ import {
 import { EventConditionPreset } from './presets/eventCondition.ts'
 import { ModerationPreset } from './presets/moderation.ts'
 import { PasswordStrengthPreset } from './presets/passwordStrength.ts'
+import { QueryLimitPreset } from './presets/queryLimit.ts'
 import { TurnstilePreset } from './presets/turnstile.ts'
 
 const ENVIRONMENT = getValidatedEnvironment([
@@ -31,6 +32,7 @@ const SCHEMA_NAME = ENVIRONMENT.POSTGRAPHILE_SCHEMA
 const preset: GraphileConfig.Preset = {
   extends: [
     PostGraphileAmberPreset,
+    QueryLimitPreset,
     TurnstilePreset,
     PasswordStrengthPreset,
     ModerationPreset,

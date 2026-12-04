@@ -26,6 +26,7 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 - `src/presets/turnstile.ts` contains the Turnstile verification preset.
 - `src/presets/moderation.ts` contains the text moderation preset.
 - `src/presets/passwordStrength.ts` contains the zxcvbn password strength preset.
+- `src/presets/queryLimit.ts` contains the preset that rejects queries deeper than `QUERY_DEPTH_MAX` (HTTP 400, `errcode: VTQDL`) and `first` or `last` values above `QUERY_ROW_MAX` (HTTP 400, `errcode: VTQRL`), introspection fields excluded from the depth.
 - `src/presets/graphqlOperation.ts` resolves the operation a request will actually execute, shared by the presets above.
 - `src/presets/eventCondition.ts` contains the preset adding the `categoryIds`, `hasEnded`, `isAttending`, `isDraft`, `isInvited`, `search` and time range conditions to events, and the `isOwn` condition to guests.
 
@@ -69,6 +70,7 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 ## Workflow
 
 - Lint with `pnpm run lint`.
+- Test with `pnpm run test`, which runs the `*.test.ts` files with Node's built-in test runner.
 - A change is breaking when it removes or changes something a client relies on, or when it only works with something new from another service of the stack, for example a column that only a newer `sqitch` provides
   - Breaking changes get `!` in the title and target a `beta` branch, where they wait until the stack releases the majors of its services together; the rules are in [`stack`'s release bundle document](https://github.com/maevsi/stack/blob/main/docs/release-bundle.md)
 
