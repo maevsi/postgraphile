@@ -1,3 +1,9 @@
+## [3.8.0](https://github.com/maevsi/postgraphile/compare/3.7.0...3.8.0) (2026-12-04)
+
+### Features
+
+* **guest:** add own condition ([#79](https://github.com/maevsi/postgraphile/issues/79)) ([0378486](https://github.com/maevsi/postgraphile/commit/0378486c4cb4f8eaee3b3107f2e54ffd0829d440))
+
 ## [3.7.0](https://github.com/maevsi/postgraphile/compare/3.6.0...3.7.0) (2026-12-01)
 
 ### Features
