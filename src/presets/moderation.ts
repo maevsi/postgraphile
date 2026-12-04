@@ -19,6 +19,8 @@ const MODERATION_INPUT_FIELD_NAMES = new Set([
 ])
 // Free of charge (https://platform.openai.com/docs/pricing#moderation).
 const MODERATION_MODEL = 'omni-moderation-latest'
+// OpenAI's own `flagged` verdict rejects harmless event listings such as memorials for victims of violence, a murder mystery dinner or a self-defence course, while a score of 0.5 in any category still catches harmful ones.
+const MODERATION_SCORE_THRESHOLD = 0.5
 const MODERATION_TIMEOUT_MS = 5000
 const MODERATION_URL = 'https://api.openai.com/v1/moderations'
 // dargstack fills a third-party secret nobody provided with this placeholder, which must count as unset, or every event mutation of a development stack would fail on OpenAI's rejection.
@@ -29,7 +31,7 @@ const OPENAI_API_KEY =
     : process.env['OPENAI_API_KEY']
 
 interface ModerationResponse {
-  results: { flagged: boolean }[]
+  results: { category_scores: Record<string, number> }[]
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -108,7 +110,11 @@ const moderate = async (texts: string[]) => {
 
     const moderation = (await response.json()) as ModerationResponse
 
-    return moderation.results.some((result) => result.flagged)
+    return moderation.results.some((result) =>
+      Object.values(result.category_scores).some(
+        (score) => score >= MODERATION_SCORE_THRESHOLD,
+      ),
+    )
   } catch (error) {
     if (error instanceof SafeError) throw error
 
