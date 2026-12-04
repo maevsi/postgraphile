@@ -1,3 +1,9 @@
+## [3.9.0](https://github.com/maevsi/postgraphile/compare/3.8.0...3.9.0) (2026-12-04)
+
+### Features
+
+* **limit:** reject too deep queries and too large page sizes ([#80](https://github.com/maevsi/postgraphile/issues/80)) ([7633554](https://github.com/maevsi/postgraphile/commit/76335543a3d46e335ef5058db59931218cf5ae22))
+
 ## [3.8.0](https://github.com/maevsi/postgraphile/compare/3.7.0...3.8.0) (2026-12-04)
 
 ### Features
