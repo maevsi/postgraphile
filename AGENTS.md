@@ -27,7 +27,7 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 - `src/presets/moderation.ts` contains the text moderation preset.
 - `src/presets/passwordStrength.ts` contains the zxcvbn password strength preset.
 - `src/presets/graphqlOperation.ts` resolves the operation a request will actually execute, shared by the presets above.
-- `src/presets/eventCondition.ts` contains the preset adding the `categoryIds`, `hasEnded`, `isAttending`, `isDraft`, `isInvited`, `search` and time range conditions to events.
+- `src/presets/eventCondition.ts` contains the preset adding the `categoryIds`, `hasEnded`, `isAttending`, `isDraft`, `isInvited`, `search` and time range conditions to events, and the `isOwn` condition to guests.
 
 ## JWT
 
@@ -55,6 +55,9 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 - `EventCondition.isInvited` selects events for which the invoker claimed a guest row, or one of their contacts has a guest row with any feedback (`true`), or neither (`false`)
   - It mirrors `vibetype_private.events_invited()` from `maevsi/sqitch`, which the event row level security uses but GraphQL cannot reach, so a change to who counts as invited belongs in both
   - Combined with `hasEnded` and `orderBy` it serves an invitations page the same way `isAttending` serves "my events"
+- `GuestCondition.isOwn` selects guests the invoker claimed or whose contact refers to their account (`true`), or the others (`false`)
+  - It shares its predicate with `isInvited`, so every event `isInvited` returns yields the invoker's guest through `guestsByEventId(condition: {isOwn: true})`
+  - Guest row level security also shows an organizer every guest of their events, so without it the first guest of an event they organize can be someone else's
 - `EventCondition.search` selects events whose id `vibetype.event_search_match(query)` returns, the matcher behind `eventSearch`, for the trimmed text; null or blank adds nothing
   - It exists because condition and `orderBy` arguments are omitted on function connections, so `eventSearch` cannot be scoped, while `allEvents(condition: {createdBy: $id, search: $query})` can
   - Ordering stays with `orderBy`, with no relevance ranking, and event row level security still applies because the outer query reads `event` as the invoker

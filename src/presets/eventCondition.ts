@@ -1,5 +1,5 @@
 import type { PgCondition, PgResource } from 'postgraphile/@dataplan/pg'
-import { sql } from 'postgraphile/pg-sql2'
+import { type SQL, sql } from 'postgraphile/pg-sql2'
 import { addPgTableCondition } from 'postgraphile/utils'
 
 import { getValidatedEnvironment } from '../environment.ts'
@@ -9,6 +9,19 @@ const { POSTGRAPHILE_SCHEMA } = getValidatedEnvironment([
 ] as const)
 
 const EVENT = { schemaName: POSTGRAPHILE_SCHEMA, tableName: 'event' }
+const GUEST = { schemaName: POSTGRAPHILE_SCHEMA, tableName: 'guest' }
+
+// A guest is the invoker's own when they hold a claim to it, as after opening an invitation link, or when its contact refers to their account.
+// `isInvited` and `isOwn` share it, so an event the invoker is invited to always yields their guest, whereas row level security also shows an organizer every guest of their events.
+const getGuestIsOwn = (guest: SQL) => sql`(
+  ${guest}.id = any (${sql.identifier(POSTGRAPHILE_SCHEMA, 'guest_claim_array')}())
+  or exists (
+    select 1
+    from ${sql.identifier(POSTGRAPHILE_SCHEMA, 'contact')} c
+    where c.id = ${guest}.contact_id
+      and c.account_id = ${sql.identifier(POSTGRAPHILE_SCHEMA, 'invoker_account_id')}()
+  )
+)`
 
 // `effective_end` is the stored `coalesce("end", start)`, so an event without an `end` ends at its `start` instant, as in iCalendar (RFC 5545).
 // Under row level security Postgres uses an index on a plain column but not one on the expression, so comparing the expression scans every event.
@@ -91,21 +104,30 @@ const EventIsInvitedPlugin = addPgTableCondition(
         select 1
         from ${sql.identifier(POSTGRAPHILE_SCHEMA, 'guest')} g
         where g.event_id = ${condition.alias}.id
-          and (
-            g.id = any (${sql.identifier(POSTGRAPHILE_SCHEMA, 'guest_claim_array')}())
-            or exists (
-              select 1
-              from ${sql.identifier(POSTGRAPHILE_SCHEMA, 'contact')} c
-              where c.id = g.contact_id
-                and c.account_id = ${sql.identifier(POSTGRAPHILE_SCHEMA, 'invoker_account_id')}()
-            )
-          )
+          and ${getGuestIsOwn(sql.identifier('g'))}
       )`
 
       condition.where(value ? invited : sql`not ${invited}`)
     },
     description:
       'Whether the invoker is invited to the event, that is whether they claimed one of its guest invitations or one of their contacts was invited to it, whatever the feedback. Combine with `hasEnded` to split upcoming from past invitations.',
+    type: GraphQLBoolean,
+  }),
+)
+
+const GuestIsOwnPlugin = addPgTableCondition(
+  GUEST,
+  'isOwn',
+  ({ graphql: { GraphQLBoolean } }) => ({
+    apply(condition: PgCondition, value: boolean | null) {
+      if (value === null) return
+
+      const own = getGuestIsOwn(condition.alias)
+
+      condition.where(value ? own : sql`not ${own}`)
+    },
+    description:
+      "Whether the guest is the invoker's own, that is whether they claimed it or its contact refers to their account. Select an event's guests with `true` to get the invoker's guest even for an event they organize, whose every guest they see.",
     type: GraphQLBoolean,
   }),
 )
@@ -251,6 +273,7 @@ export const EventConditionPreset: GraphileConfig.Preset = {
     EventIsDraftPlugin,
     EventIsInvitedPlugin,
     EventSearchPlugin,
+    GuestIsOwnPlugin,
     ...EventRangePlugins,
   ],
 }
