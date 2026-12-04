@@ -71,6 +71,14 @@ RUN pnpm run lint
 
 
 ########################
+# Test code.
+
+FROM prepare AS test
+
+RUN pnpm run test
+
+
+########################
 # Build for production.
 
 FROM prepare AS build
@@ -90,6 +98,7 @@ COPY --from=prepare --chown=node /srv/app/docker-entrypoint.sh /srv/app/package.
 COPY --from=build --chown=node /srv/app/node_modules ./node_modules
 COPY --from=build --chown=node /srv/app/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=lint --chown=node /srv/app/package.json /dev/null
+COPY --from=test --chown=node /srv/app/package.json /dev/null
 
 
 ########################
