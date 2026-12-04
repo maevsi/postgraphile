@@ -164,7 +164,7 @@ echo "::group::Set up database schema"
 # without an explicit end, for the event condition assertions.
 # The past rows have fixed timestamps, so the range bounds can hit them exactly.
 # Events carry a `name` and an indexed `created_by` account, which PostGraphile needs to offer `createdBy` as a condition, and `event_search_match` is a stand-in for the sqitch matcher that returns the events whose name contains the query, for the search condition assertions.
-# `contact` and `guest` let account 1, the stubbed invoker, accept events 1 and 4 and cancel event 2, while account 2 accepts event 3, for the attendance and invitation assertions; `guest_claim_array` holds no claims.
+# `contact` and `guest` let account 1, the stubbed invoker, accept events 1 and 4 and cancel event 2, while account 2 accepts events 1 and 3, for the attendance, invitation and own guest assertions; `guest_claim_array` holds no claims.
 # `event_category_mapping` puts event 1 in category 1, event 2 in category 2 and event 4 in both, while event 3 has none, for the category assertions.
 docker exec "$CONTAINER_DB" psql -U postgres -d postgraphile -c '
   CREATE SCHEMA smoke_test;
@@ -187,7 +187,8 @@ docker exec "$CONTAINER_DB" psql -U postgres -d postgraphile -c '
     (1, 1, 1, $$accepted$$),
     (2, 1, 2, $$canceled$$),
     (3, 1, 4, $$accepted$$),
-    (4, 2, 3, $$accepted$$);
+    (4, 2, 3, $$accepted$$),
+    (5, 2, 1, $$accepted$$);
   CREATE TABLE smoke_test.event_category_mapping (event_id integer NOT NULL, category_id integer NOT NULL, PRIMARY KEY (event_id, category_id));
   INSERT INTO smoke_test.event_category_mapping (event_id, category_id) VALUES (1, 1), (2, 2), (4, 1), (4, 2);
   CREATE FUNCTION smoke_test.invoker_account_id() RETURNS integer LANGUAGE sql STABLE AS $$SELECT 1$$;
@@ -309,6 +310,17 @@ assert_events 'createdBy: 1, search: \"concert\"' '[1]'
 assert_events 'createdBy: 1, search: \"CONCERT \"' '[1]'
 assert_events 'createdBy: 1, search: \"unmatched\"' '[]'
 assert_events 'createdBy: 1, search: \"  \"' '[1, 3]'
+
+# Account 1 organizes event 1, so its stranger guest 5 is visible without row level security, as it would be to the organizer, yet is not their own.
+assert_guests() {
+  local condition="$1"
+  local expected="$2"
+  RESPONSE="$(graphql_query "$HOST_PORT_JWT" "{\"query\":\"{ allGuests(condition: {${condition}}) { nodes { rowId } } }\"}")"
+  echo "Guests ${condition}: $RESPONSE"
+  echo "$RESPONSE" | jq -e --argjson expected "$expected" '([.data.allGuests.nodes[].rowId] | sort) == $expected and (.errors | not)' || fail "$CONTAINER_JWT"
+}
+assert_guests 'isOwn: true' '[1, 2, 3]'
+assert_guests 'isOwn: false' '[4, 5]'
 
 RESPONSE="$(graphql_query "$HOST_PORT_JWT" '{"query":"{ __type(name: \"EventCondition\") { inputFields { name type { name } } } }"}')"
 echo "EventCondition fields: $RESPONSE"
