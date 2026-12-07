@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # <DEPENDENCIES>
-FROM ghcr.io/maevsi/sqitch:13.14.3@sha256:f8671d20dcb90f1bac07fa708375ea852f218e3225cb3212e259435f0b2ccc1e
+FROM ghcr.io/maevsi/sqitch:15.4.0@sha256:1ebcf6ffe83fc9b1926127a4434c6f8bd408831e46798828968b1c43f57c59b4
 # </DEPENDENCIES>
 
 ########################
