@@ -1,3 +1,9 @@
+## [3.9.2](https://github.com/maevsi/postgraphile/compare/3.9.1...3.9.2) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/sqitch docker tag to v15 ([#85](https://github.com/maevsi/postgraphile/issues/85)) ([b049e6d](https://github.com/maevsi/postgraphile/commit/b049e6df6bc31e7e6433ceb4a2d39117a69d2a8f))
+
 ## [3.9.1](https://github.com/maevsi/postgraphile/compare/3.9.0...3.9.1) (2026-12-04)
 
 ### Bug Fixes
