@@ -5,8 +5,8 @@
   },
   "dependencies": {
     "@graphile/postgis": "file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz",
-    "@sentry/node": "11.23.0",
-    "@sentry/profiling-node": "11.23.0",
+    "@sentry/node": "11.27.0",
+    "@sentry/profiling-node": "11.27.0",
     "@zxcvbn-ts/core": "4.3.0",
     "@zxcvbn-ts/language-common": "4.2.0",
     "@zxcvbn-ts/language-de": "4.1.2",
