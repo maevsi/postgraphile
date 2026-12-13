@@ -1,3 +1,9 @@
+## [3.9.5](https://github.com/maevsi/postgraphile/compare/3.9.4...3.9.5) (2026-12-13)
+
+### Bug Fixes
+
+* **sentry:** pin every data collection category ([#89](https://github.com/maevsi/postgraphile/issues/89)) ([4aeadb7](https://github.com/maevsi/postgraphile/commit/4aeadb7dd44bd285c43329e5cf637944a886f9eb))
+
 ## [3.9.4](https://github.com/maevsi/postgraphile/compare/3.9.3...3.9.4) (2026-12-13)
 
 ### Bug Fixes
