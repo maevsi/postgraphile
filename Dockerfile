@@ -49,9 +49,9 @@ HEALTHCHECK --start-period=300s CMD RESPONSE=$(wget -q -O- --header='Content-Typ
 FROM base AS prepare
 
 COPY ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml ./
-# vendor/ holds local tarball deps (currently graphile/crystal#3109, see
-# pnpm-workspace.yaml `overrides`) - unlike registry/git deps, `pnpm fetch`
-# needs these present on disk already, it can't fetch a `file:` spec.
+# vendor/ holds local tarball deps (currently @graphile/postgis, see
+# vendor/graphile-postgis/README.md); `pnpm fetch` can't fetch a `file:` spec,
+# so they must be on disk already.
 COPY ./vendor ./vendor
 
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
