@@ -1,3 +1,9 @@
+## [3.9.4](https://github.com/maevsi/postgraphile/compare/3.9.3...3.9.4) (2026-12-13)
+
+### Bug Fixes
+
+* **deps:** replace vendored crystal build with postgraphile 5.3.0 ([#88](https://github.com/maevsi/postgraphile/issues/88)) ([e37e4f0](https://github.com/maevsi/postgraphile/commit/e37e4f008e40311e26478bbaf53002ddc7d78f4e))
+
 ## [3.9.3](https://github.com/maevsi/postgraphile/compare/3.9.2...3.9.3) (2026-12-07)
 
 ### Bug Fixes
