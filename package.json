@@ -14,24 +14,24 @@
     "grafserv": "1.0.4",
     "graphile": "5.1.1",
     "graphql": "16.15.0",
-    "jose": "6.2.19",
+    "jose": "6.3.1",
     "postgraphile": "5.3.0"
   },
   "description": "PostGraphile v5 GraphQL API server; schema, port, and roles via environment variables, optional JWT authentication and Turnstile verification, includes @graphile/postgis, Amber preset, and Grafast optimizations.",
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@eslint/json": "2.1.1",
+    "@eslint/json": "2.1.2",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.75.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.26.0"
+      "version": "12.29.0"
     }
   },
   "homepage": "https://github.com/maevsi/postgraphile#readme",
