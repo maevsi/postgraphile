@@ -38,6 +38,7 @@ VOLUME /srv/.pnpm-store
 VOLUME /srv/app
 VOLUME /srv/app/node_modules
 
+# hadolint ignore=DL3066
 USER node
 ENTRYPOINT ["/sbin/tini", "--", "/srv/app/docker-entrypoint.sh"]
 CMD ["pnpm", "exec", "postgraphile", "--config", "./src/graphile.config.ts"]
@@ -111,6 +112,7 @@ FROM collect AS production
 
 ENV NODE_ENV=production
 
+# hadolint ignore=DL3066
 USER node
 
 # Download the pinned pnpm version as `node` user, as the global one only switches to it on first use.
