@@ -1,3 +1,9 @@
+## [3.9.7](https://github.com/maevsi/postgraphile/compare/3.9.6...3.9.7) (2026-12-16)
+
+### Bug Fixes
+
+* **docker:** resolve dockerfile lint findings ([#90](https://github.com/maevsi/postgraphile/issues/90)) ([e1228b2](https://github.com/maevsi/postgraphile/commit/e1228b21187f5781fe91cec89356cb1b3f0dd62b))
+
 ## [3.9.6](https://github.com/maevsi/postgraphile/compare/3.9.5...3.9.6) (2026-12-14)
 
 ### Bug Fixes
