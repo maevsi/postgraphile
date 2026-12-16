@@ -15,7 +15,9 @@ ENV CI=true
 WORKDIR /srv/app/
 
 # tini forwards stop signals, which the pnpm wrapper on PID 1 does not pass on.
-RUN apk add --no-cache tini \
+# renovate: datasource=repology depName=alpine_3_25/tini
+ARG TINI_VERSION="0.19.0-r3"
+RUN apk add --no-cache tini="${TINI_VERSION}" \
     && npm i -g pnpm
 
 
@@ -36,10 +38,12 @@ VOLUME /srv/.pnpm-store
 VOLUME /srv/app
 VOLUME /srv/app/node_modules
 
+# hadolint ignore=DL3066
 USER node
 ENTRYPOINT ["/sbin/tini", "--", "/srv/app/docker-entrypoint.sh"]
 CMD ["pnpm", "exec", "postgraphile", "--config", "./src/graphile.config.ts"]
 EXPOSE 5678
+# hadolint ignore=DL3025
 HEALTHCHECK --start-period=300s CMD RESPONSE=$(wget -q -O- --header='Content-Type: application/json' --post-data='{"query":"query health { __schema { queryType { name } } }"}' "http://127.0.0.1:${POSTGRAPHILE_PORT:-5678}/graphql") && echo "$RESPONSE" | grep -q '"queryType"' && ! echo "$RESPONSE" | grep -q '"errors"' || exit 1
 
 
@@ -108,6 +112,7 @@ FROM collect AS production
 
 ENV NODE_ENV=production
 
+# hadolint ignore=DL3066
 USER node
 
 # Download the pinned pnpm version as `node` user, as the global one only switches to it on first use.
@@ -116,5 +121,6 @@ RUN pnpm --version
 ENTRYPOINT ["/sbin/tini", "--", "/srv/app/docker-entrypoint.sh"]
 CMD ["pnpm", "exec", "postgraphile", "--config", "./src/graphile.config.ts"]
 EXPOSE 5678
+# hadolint ignore=DL3025
 HEALTHCHECK --interval=10s --timeout=5s CMD RESPONSE=$(wget -q -O- --header='Content-Type: application/json' --post-data='{"query":"query health { __schema { queryType { name } } }"}' "http://127.0.0.1:${POSTGRAPHILE_PORT:-5678}/graphql") && echo "$RESPONSE" | grep -q '"queryType"' && ! echo "$RESPONSE" | grep -q '"errors"' || exit 1
 LABEL org.opencontainers.image.description="PostGraphile v5 GraphQL API server; schema, port, and default role via environment, optional JWT authentication and Turnstile verification, includes @graphile/postgis, Amber preset, and Grafast optimizations."
