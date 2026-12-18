@@ -1,3 +1,9 @@
+## [3.9.8](https://github.com/maevsi/postgraphile/compare/3.9.7...3.9.8) (2026-12-18)
+
+### Bug Fixes
+
+* **docker:** refresh base images ([7e7b33a](https://github.com/maevsi/postgraphile/commit/7e7b33a959f1cde245a9e071ce3f784eab01e705))
+
 ## [3.9.7](https://github.com/maevsi/postgraphile/compare/3.9.6...3.9.7) (2026-12-16)
 
 ### Bug Fixes
