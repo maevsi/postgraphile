@@ -2,7 +2,7 @@
 
 `@graphile/postgis` on npm is still 0.2.0, which supports PostGraphile v4 only.
 PostGraphile v5 support lives in the unreleased upstream PR [graphile/postgis#66](https://github.com/graphile/postgis/pull/66).
-The tarball here is packed from that PR's branch, [`dargmuesli/graphile-postgis#fzy/v5/dargmuesli`](https://github.com/dargmuesli/graphile-postgis/tree/fzy/v5/dargmuesli), at commit `078c3929b2d8a76d8f70bb7fece30b7ae10fdff6`.
+The tarball here is packed from that PR's branch, [`dargmuesli/graphile-postgis#fzy/v5/dargmuesli`](https://github.com/dargmuesli/graphile-postgis/tree/fzy/v5/dargmuesli), at commit `1913e2076412aa18f5511bcd369c310e22ed58c6`.
 
 It narrows typmod-constrained columns, for example `geography(Point,4326)` to `GeographyPoint`, through the `pgCodecs_findModifiedPgCodec` hook that `graphile-build-pg` ships since 5.3.0.
 It imports the crystal packages only through `postgraphile`'s re-exports and peers on `postgraphile` alone, so only the registry copy of each crystal package is installed.
