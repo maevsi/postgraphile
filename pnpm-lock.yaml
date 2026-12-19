@@ -353,7 +353,7 @@ packages:
     engines: {node: '>=22'}
 
   '@graphile/postgis@file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz':
-    resolution: {integrity: sha512-Vs56qg+DhOQEwitEI0jREB6NV2WcmR4Y3k5C2UsW+9jpUfN5BhuTjaHBF1/zkawqvzQH1q82rero3vTsrz+i8A==, tarball: file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz}
+    resolution: {integrity: sha512-Gd8rincgZ8JHlL1D5mygMxykDmjVV9hOMDJdBTTCd0UiwRGDjYA5Pcw28qWrvvnG7iMIlRkPIuHwxzfLp9dsLA==, tarball: file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz}
     version: 0.2.0
     peerDependencies:
       postgraphile: ^5.2.0
