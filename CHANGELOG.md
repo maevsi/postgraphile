@@ -1,3 +1,9 @@
+## [3.9.9](https://github.com/maevsi/postgraphile/compare/3.9.8...3.9.9) (2026-12-19)
+
+### Bug Fixes
+
+* **postgis:** only publish geometry types that a field can return ([#91](https://github.com/maevsi/postgraphile/issues/91)) ([046f4bd](https://github.com/maevsi/postgraphile/commit/046f4bd9dd4b17cf72b1dfd8c09e955068bf3175))
+
 ## [3.9.8](https://github.com/maevsi/postgraphile/compare/3.9.7...3.9.8) (2026-12-18)
 
 ### Bug Fixes
