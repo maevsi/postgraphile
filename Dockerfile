@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # <DEPENDENCIES>
-FROM ghcr.io/maevsi/sqitch:15.8.2@sha256:afa64ec5acd8e99f383d6197a421ce6c0738794ebf366f5c47181be723a0d760
+FROM ghcr.io/maevsi/sqitch:15.10.1@sha256:e255d2951278a4f74df06848c0467db118169021f919f5d3c1254cbaf61395e9
 # </DEPENDENCIES>
 
 ########################
 # Create base.
 
-FROM node:26.15.0-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3 AS base
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 
 # The `CI` environment variable must be set for pnpm to run in headless mode
 ENV CI=true
