@@ -13,7 +13,7 @@
     "@zxcvbn-ts/language-en": "4.1.2",
     "grafserv": "1.0.4",
     "graphile": "5.1.1",
-    "graphql": "16.15.0",
+    "graphql": "17.1.0",
     "jose": "6.3.1",
     "postgraphile": "5.3.0"
   },
