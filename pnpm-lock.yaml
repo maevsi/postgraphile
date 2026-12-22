@@ -187,7 +187,7 @@ importers:
     dependencies:
       '@graphile/postgis':
         specifier: file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz
-        version: file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz(postgraphile@5.3.0(97395838fd994077c651e96fdb8c57c8))(supports-color@7.2.0)
+        version: file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz(postgraphile@5.3.0(7f3de6a49746b70f0c35282f80ddc17d))(supports-color@7.2.0)
       '@sentry/node':
         specifier: 11.28.0
         version: 11.28.0
@@ -208,19 +208,19 @@ importers:
         version: 4.1.2
       grafserv:
         specifier: 1.0.4
-        version: 1.0.4(@types/node@26.6.12)(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.4)
+        version: 1.0.4(@types/node@26.6.12)(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.4)
       graphile:
         specifier: 5.1.1
-        version: 5.1.1(graphile-build@5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(postgraphile@5.3.0(97395838fd994077c651e96fdb8c57c8))(supports-color@7.2.0)
+        version: 5.1.1(graphile-build@5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(postgraphile@5.3.0(7f3de6a49746b70f0c35282f80ddc17d))(supports-color@7.2.0)
       graphql:
-        specifier: 16.15.0
-        version: 16.15.0
+        specifier: 17.1.0
+        version: 17.1.0
       jose:
         specifier: 6.3.1
         version: 6.3.1
       postgraphile:
         specifier: 5.3.0
-        version: 5.3.0(97395838fd994077c651e96fdb8c57c8)
+        version: 5.3.0(7f3de6a49746b70f0c35282f80ddc17d)
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -1450,9 +1450,9 @@ packages:
       ws:
         optional: true
 
-  graphql@16.15.0:
-    resolution: {integrity: sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw==}
-    engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
+  graphql@17.1.0:
+    resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
+    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
 
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
@@ -2110,23 +2110,23 @@ snapshots:
       hashery: 3.0.6
       keyv: 5.6.0
 
-  '@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))':
+  '@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))':
     dependencies:
       chalk: 4.1.2
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
       tslib: 2.9.1
 
-  '@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)':
+  '@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)':
     dependencies:
-      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))
       '@graphile/lru': 5.0.2
       '@types/node': 26.6.12
       chalk: 4.1.2
       debug: 4.4.3(supports-color@7.2.0)
       eventemitter3: 5.0.4
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
+      graphql: 17.1.0
       pg-sql2: 5.0.2
       postgres-array: 3.0.4
       postgres-range: 1.1.4
@@ -2214,19 +2214,19 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@graphile/postgis@file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz(postgraphile@5.3.0(97395838fd994077c651e96fdb8c57c8))(supports-color@7.2.0)':
+  '@graphile/postgis@file:vendor/graphile-postgis/graphile-postgis-0.2.0.tgz(postgraphile@5.3.0(7f3de6a49746b70f0c35282f80ddc17d))(supports-color@7.2.0)':
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
-      postgraphile: 5.3.0(97395838fd994077c651e96fdb8c57c8)
+      postgraphile: 5.3.0(7f3de6a49746b70f0c35282f80ddc17d)
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  '@graphiql/plugin-doc-explorer@0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
+  '@graphiql/plugin-doc-explorer@0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@graphiql/react': 0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/react': 0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       '@headlessui/react': 2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      graphql: 16.15.0
+      graphql: 17.1.0
       react: 19.3.1
       react-compiler-runtime: 19.1.0-rc.1(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
@@ -2236,10 +2236,10 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/plugin-history@0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
+  '@graphiql/plugin-history@0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@graphiql/react': 0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
-      '@graphiql/toolkit': 0.12.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)
+      '@graphiql/react': 0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/toolkit': 0.12.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)
       react: 19.3.1
       react-compiler-runtime: 19.1.0-rc.1(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
@@ -2252,9 +2252,9 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
+  '@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@graphiql/toolkit': 0.12.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)
+      '@graphiql/toolkit': 0.12.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)
       '@radix-ui/react-dialog': 1.3.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-dropdown-menu': 2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-tooltip': 1.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2262,12 +2262,12 @@ snapshots:
       clsx: 1.2.1
       framer-motion: 13.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       get-value: 4.1.0
-      graphql: 16.15.0
-      graphql-language-service: 5.7.0(graphql@16.15.0)
+      graphql: 17.1.0
+      graphql-language-service: 5.7.0(graphql@17.1.0)
       jsonc-parser: 3.3.1
       markdown-it: 15.1.1
       monaco-editor: 0.52.2
-      monaco-graphql: 1.9.0(graphql@16.15.0)(monaco-editor@0.52.2)(prettier@3.10.3)
+      monaco-graphql: 1.9.0(graphql@17.1.0)(monaco-editor@0.52.2)(prettier@3.10.3)
       prettier: 3.10.3
       react: 19.3.1
       react-compiler-runtime: 19.1.0-rc.3(react@19.3.1)
@@ -2282,23 +2282,23 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/toolkit@0.11.3(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)':
+  '@graphiql/toolkit@0.11.3(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
-      graphql: 16.15.0
+      graphql: 17.1.0
       meros: 1.3.2(@types/node@26.6.12)
     optionalDependencies:
-      graphql-ws: 6.5.0(graphql@16.15.0)(ws@8.23.4)
+      graphql-ws: 6.5.0(graphql@17.1.0)(ws@8.23.4)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphiql/toolkit@0.12.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)':
+  '@graphiql/toolkit@0.12.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
-      graphql: 16.15.0
+      graphql: 17.1.0
       meros: 1.3.2(@types/node@26.6.12)
     optionalDependencies:
-      graphql-ws: 6.5.0(graphql@16.15.0)(ws@8.23.4)
+      graphql-ws: 6.5.0(graphql@17.1.0)(ws@8.23.4)
     transitivePeerDependencies:
       - '@types/node'
 
@@ -3113,29 +3113,29 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.3
 
-  grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0):
+  grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0):
     dependencies:
       '@graphile/lru': 5.0.2
       chalk: 4.1.2
       debug: 4.4.3(supports-color@7.2.0)
       eventemitter3: 5.0.4
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
+      graphql: 17.1.0
       iterall: 1.3.0
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  grafserv@1.0.4(@types/node@26.6.12)(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.4):
+  grafserv@1.0.4(@types/node@26.6.12)(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.4):
     dependencies:
       '@graphile/lru': 5.0.2
       debug: 4.4.3(supports-color@7.2.0)
       eventemitter3: 5.0.4
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
-      graphql-ws: 6.5.0(graphql@16.15.0)(ws@8.23.4)
-      ruru: 2.0.4(@types/node@26.6.12)(debug@4.4.3(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      graphql: 17.1.0
+      graphql-ws: 6.5.0(graphql@17.1.0)(ws@8.23.4)
+      ruru: 2.0.4(@types/node@26.6.12)(debug@4.4.3(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       tslib: 2.9.1
     optionalDependencies:
       ws: 8.23.4
@@ -3151,15 +3151,15 @@ snapshots:
       - supports-color
       - use-sync-external-store
 
-  graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)(tamedevil@0.1.2):
+  graphile-build-pg@5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)(tamedevil@0.1.2):
     dependencies:
-      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)
       '@types/node': 26.6.12
       debug: 4.4.3(supports-color@7.2.0)
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
-      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0)
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
+      graphql: 17.1.0
       jsonwebtoken: 9.0.3
       pg-introspection: 2.0.0
       pg-sql2: 5.0.2
@@ -3170,16 +3170,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphile-build@5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0):
+  graphile-build@5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0):
     dependencies:
       '@types/node': 26.6.12
       '@types/pluralize': 0.0.33
       '@types/semver': 7.8.0
       chalk: 4.1.2
       debug: 4.4.3(supports-color@7.2.0)
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
+      graphql: 17.1.0
       lodash: 4.18.1
       pluralize: 7.0.0
       semver: 7.8.6
@@ -3200,23 +3200,23 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphile-utils@5.2.0(d5e092de0ccc10d9885f749ec03b39a1):
+  graphile-utils@5.2.0(b9f5bf50fce870db4072047d7183f589):
     dependencies:
-      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
-      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0)
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
+      graphql: 17.1.0
       json5: 2.2.3
       tamedevil: 0.1.2
       tslib: 2.9.1
     optionalDependencies:
-      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)(tamedevil@0.1.2)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)(tamedevil@0.1.2)
     transitivePeerDependencies:
       - supports-color
 
-  graphile@5.1.1(graphile-build@5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(postgraphile@5.3.0(97395838fd994077c651e96fdb8c57c8))(supports-color@7.2.0):
+  graphile@5.1.1(graphile-build@5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(postgraphile@5.3.0(7f3de6a49746b70f0c35282f80ddc17d))(supports-color@7.2.0):
     dependencies:
       '@typescript/vfs': 1.6.6(supports-color@7.2.0)(typescript@5.9.3)
       chalk: 4.1.2
@@ -3225,17 +3225,17 @@ snapshots:
       tslib: 2.9.1
       typescript: 5.9.3
     optionalDependencies:
-      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0)
-      postgraphile: 5.3.0(97395838fd994077c651e96fdb8c57c8)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0)
+      postgraphile: 5.3.0(7f3de6a49746b70f0c35282f80ddc17d)
     transitivePeerDependencies:
       - supports-color
 
-  graphiql@5.4.0(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
+  graphiql@5.4.0(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
-      '@graphiql/plugin-doc-explorer': 0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
-      '@graphiql/plugin-history': 0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
-      '@graphiql/react': 0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
-      graphql: 16.15.0
+      '@graphiql/plugin-doc-explorer': 0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/plugin-history': 0.4.4(@graphiql/react@0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/react': 0.39.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      graphql: 17.1.0
       react: 19.3.1
       react-compiler-runtime: 19.1.0-rc.1(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
@@ -3247,20 +3247,20 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  graphql-language-service@5.7.0(graphql@16.15.0):
+  graphql-language-service@5.7.0(graphql@17.1.0):
     dependencies:
       debounce-promise: 3.1.2
-      graphql: 16.15.0
+      graphql: 17.1.0
       nullthrows: 1.1.1
       vscode-languageserver-types: 3.18.6
 
-  graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4):
+  graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4):
     dependencies:
-      graphql: 16.15.0
+      graphql: 17.1.0
     optionalDependencies:
       ws: 8.23.4
 
-  graphql@16.15.0: {}
+  graphql@17.1.0: {}
 
   has-flag@4.0.0: {}
 
@@ -3409,10 +3409,10 @@ snapshots:
 
   monaco-editor@0.52.2: {}
 
-  monaco-graphql@1.9.0(graphql@16.15.0)(monaco-editor@0.52.2)(prettier@3.10.3):
+  monaco-graphql@1.9.0(graphql@17.1.0)(monaco-editor@0.52.2)(prettier@3.10.3):
     dependencies:
-      graphql: 16.15.0
-      graphql-language-service: 5.7.0(graphql@16.15.0)
+      graphql: 17.1.0
+      graphql-language-service: 5.7.0(graphql@17.1.0)
       monaco-editor: 0.52.2
       picomatch-browser: 2.2.6
       prettier: 3.10.3
@@ -3529,21 +3529,21 @@ snapshots:
 
   pluralize@7.0.0: {}
 
-  postgraphile@5.3.0(97395838fd994077c651e96fdb8c57c8):
+  postgraphile@5.3.0(7f3de6a49746b70f0c35282f80ddc17d):
     dependencies:
-      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))
-      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)
+      '@dataplan/json': 1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))
+      '@dataplan/pg': 1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)
       '@graphile/lru': 5.0.2
       '@types/node': 26.6.12
       '@types/pg': 8.23.1
       debug: 4.4.3(supports-color@7.2.0)
-      grafast: 1.3.0(graphql@16.15.0)(supports-color@7.2.0)
-      grafserv: 1.0.4(@types/node@26.6.12)(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.4)
-      graphile-build: 5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0)
-      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0))(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@16.15.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)(tamedevil@0.1.2)
+      grafast: 1.3.0(graphql@17.1.0)(supports-color@7.2.0)
+      grafserv: 1.0.4(@types/node@26.6.12)(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.4)
+      graphile-build: 5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0)
+      graphile-build-pg: 5.3.0(@dataplan/pg@1.3.0(@dataplan/json@1.0.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0)))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0))(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-build@5.2.2(grafast@1.3.0(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql@17.1.0)(pg-sql2@5.0.2)(pg@8.23.1)(supports-color@7.2.0)(tamedevil@0.1.2)
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphile-utils: 5.2.0(d5e092de0ccc10d9885f749ec03b39a1)
-      graphql: 16.15.0
+      graphile-utils: 5.2.0(b9f5bf50fce870db4072047d7183f589)
+      graphql: 17.1.0
       iterall: 1.3.0
       jsonwebtoken: 9.0.3
       pg: 8.23.1
@@ -3650,11 +3650,11 @@ snapshots:
 
   requires-port@1.0.0: {}
 
-  ruru-types@2.0.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
+  ruru-types@2.0.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
-      '@graphiql/toolkit': 0.11.3(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)
-      graphiql: 5.4.0(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
-      graphql: 16.15.0
+      '@graphiql/toolkit': 0.11.3(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)
+      graphiql: 5.4.0(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      graphql: 17.1.0
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -3666,13 +3666,13 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  ruru@2.0.4(@types/node@26.6.12)(debug@4.4.3(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
+  ruru@2.0.4(@types/node@26.6.12)(debug@4.4.3(supports-color@7.2.0))(graphile-config@1.1.3(supports-color@7.2.0))(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
       '@emotion/is-prop-valid': 1.4.0
       graphile-config: 1.1.3(supports-color@7.2.0)
-      graphql: 16.15.0
+      graphql: 17.1.0
       http-proxy: 1.18.1(debug@4.4.3(supports-color@7.2.0))
-      ruru-types: 2.0.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@16.15.0)(ws@8.23.4))(graphql@16.15.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      ruru-types: 2.0.1(@types/node@26.6.12)(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.4))(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       tslib: 2.9.1
       yargs: 17.7.3
     optionalDependencies:
