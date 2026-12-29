@@ -8,8 +8,8 @@ This project is a PostGraphile v5 server that converts a PostgreSQL schema into 
 
 ## Environment variables
 
-- Required: `POSTGRAPHILE_CONNECTION`, `POSTGRAPHILE_OWNER_CONNECTION`, `POSTGRAPHILE_SCHEMA`
-- Optional: `POSTGRAPHILE_PORT` (default 5678), `POSTGRAPHILE_DEFAULT_ROLE`, `SENTRY_DSN`
+- Required: `POSTGRAPHILE_CONNECTION`, `POSTGRAPHILE_SCHEMA`
+- Optional: `POSTGRAPHILE_PORT` (default 5678), `POSTGRAPHILE_DEFAULT_ROLE`, `POSTGRAPHILE_OWNER_CONNECTION`, `SENTRY_DSN`
 - JWT authentication is enabled when both `POSTGRAPHILE_JWT_PUBLIC_KEY` and `POSTGRAPHILE_JWT_SECRET_KEY` are set; one alone fails startup
 - The Turnstile preset is active when `TURNSTILE_SECRET_KEY` is set or `TURNSTILE_BYPASS` is the exact string `true`; it verifies mutations on resources tagged `@turnstileProtected` against Cloudflare; `TURNSTILE_BYPASS` skips verification
 - The moderation preset is active when `OPENAI_API_KEY` is set to anything but dargstack's placeholder `UNSET THIRD PARTY SECRET`; it sends the `name`, `description` and `displayName` input values of `create` and `update` mutations on accounts and events to OpenAI's moderation model before they run
