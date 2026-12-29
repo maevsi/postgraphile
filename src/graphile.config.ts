@@ -23,10 +23,10 @@ import { TurnstilePreset } from './presets/turnstile.ts'
 
 const ENVIRONMENT = getValidatedEnvironment([
   'POSTGRAPHILE_CONNECTION',
-  'POSTGRAPHILE_OWNER_CONNECTION',
   'POSTGRAPHILE_SCHEMA',
 ] as const)
 const ENVIRONMENT_DEVELOPMENT = process.env['GRAPHILE_ENV'] === 'development'
+const OWNER_CONNECTION = process.env['POSTGRAPHILE_OWNER_CONNECTION']
 const SCHEMA_NAME = ENVIRONMENT.POSTGRAPHILE_SCHEMA
 
 const preset: GraphileConfig.Preset = {
@@ -40,6 +40,7 @@ const preset: GraphileConfig.Preset = {
     postgisPreset,
   ],
   gather: {
+    installWatchFixtures: Boolean(OWNER_CONNECTION), // needs a superuser, so without one the database has to bring the event triggers itself
     ...(isJwtEnabled ? { pgJwtTypes: [`${SCHEMA_NAME}.jwt`] } : {}),
   },
   grafast: {
@@ -58,7 +59,9 @@ const preset: GraphileConfig.Preset = {
         statement_timeout: 3000,
       },
       schemas: [SCHEMA_NAME],
-      superuserConnectionString: ENVIRONMENT.POSTGRAPHILE_OWNER_CONNECTION,
+      ...(OWNER_CONNECTION
+        ? { superuserConnectionString: OWNER_CONNECTION }
+        : {}),
     }),
   ],
   schema: {
